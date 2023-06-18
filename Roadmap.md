@@ -5,12 +5,30 @@
 - Images are downloaded
 
 ## PoC
-use openCV and its many powerful transformations to modify the image and find the columns.
-running Tesseract on them
-Tesseract
-database defined
+- OCR labeling - first iteration
+- Evaluation metrics for OCR are defined
+- Database defined and deployed
+
+### OCR Model
+- Recognized newspaper articles (OCR) - first iteration
+  - Tesseract
+  - Yandex Vision (Trial)
+  - [EasyOCR](https://github.com/JaidedAI/EasyOCR)
+  - [mmOCR](https://github.com/open-mmlab/mmocr)
+  - PaddleOCR
+  - OmniPage
 
 ## MVP
+- Unit tests
+- Cloud infrastructure deployed (Azure)
+- CI/CD
+- Web-site public alpha release:
+  - Recognized newspaper articles
+  - Archive navigation (year, number, date)
+  - Keyword search (simple search)
 
 ## Version 1
-cloud infrastructure
+
+
+Дообучение OCR
+
