@@ -80,9 +80,17 @@ http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)
 http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-4.jpg <br>
 
 ### Images
-
-
-
-
 **Numerical statistics**
+- 49714 links were parsed
+- 1 link is corrupted (binary data)
+- 7 links were downloaded manually
+
 **Duplicates**
+- 1378 parsed links are duplicated. It means that different HTML pages refer to the same links.
+- Maximum number of duplicates for a page is 3
+- After removing duplicates, 48314 image files remain
+
+! Provide example
+
+**Insights**
+- There are 12171 newspaper issues (unique dates)
