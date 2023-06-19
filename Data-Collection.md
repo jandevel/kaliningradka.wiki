@@ -9,18 +9,30 @@ Uploading images involves two steps:
 - It is necessary to parse all pages `https://kaliningradka.kantiana.ru/archive/newspapers/{NUMBER}/` where NUMBER varies from 1 to 12600 (2023-06-15)
 - All found links to images must be saved in a text file
 
-The following newspaper issues are missed:<br>
-[Калининградская правда, 1953-06-25](https://kaliningradka.kantiana.ru/archive/newspapers/941/)<br>
-[Калининградская правда, 1953-06-25](https://kaliningradka.kantiana.ru/archive/newspapers/11726/)<br>
-[Калининградская правда, 1958-10-17](https://kaliningradka.kantiana.ru/archive/newspapers/2151/)<br>
-[Калининградская правда, 1958-05-26](https://kaliningradka.kantiana.ru/archive/newspapers/2286/)<br>
-[Калининградская правда, 1986-09-01](https://kaliningradka.kantiana.ru/archive/newspapers/10076/)<br>
+Output text file (log) `image_links.txt` is in CSV format and has the following fields:
+- HTML page number (1-12610)
+- Status
+  - 1 - Success
+  - 2 - No image links on the page
+  - 3 - Page failed to load (timeout)
+- Page URL
+- Image link ("failed" if status 2 or 3)
 
 ## Loading images
 Iterate over the links in the text file and save images
 
 All links have the next format:<br>
 `https://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/{YEAR}/{NUMBER}-{DAY}-{MONTH}-{YEAR}/{NUMBER}-{MONTH}-{YEAR}-{PAGE}.jpg`
+
+Output text file (log) `download_log.csv` is in CSV format and has the following fields:
+- Line number in `image_links.txt`
+- Date of newspaper issue
+- Number of newspaper issue
+- Page number
+- Status
+  - 1 - Success
+  - 2 - Failed to download (response code 502, 504) 
+  - 3 - Image URL does not match expected format
 
 ### Issues
 - The filename extension can be in lowercase or uppercase (jpg, JPG)
@@ -37,3 +49,26 @@ Examples:<br>
 
 ### Corrupted links (line numbers)
 1878 - no link (binary content)
+
+## EDA
+**Missed issues**<br>
+The following newspaper issues are missed (No image links on the page):<br>
+[Калининградская правда, 1953-06-25](https://kaliningradka.kantiana.ru/archive/newspapers/941/)<br>
+[Калининградская правда, 1953-06-25](https://kaliningradka.kantiana.ru/archive/newspapers/11726/)<br>
+[Калининградская правда, 1958-10-17](https://kaliningradka.kantiana.ru/archive/newspapers/2151/)<br>
+[Калининградская правда, 1958-05-26](https://kaliningradka.kantiana.ru/archive/newspapers/2286/)<br>
+[Калининградская правда, 1986-09-01](https://kaliningradka.kantiana.ru/archive/newspapers/10076/)<br>
+
+**Manually load (Image URL does not match expected format)**<br>
+- One link contains binary format<br>
+- Seven links have unpredictable URLs and was downloaded manually:<br>
+http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1965/102-1-5-65/4.jpg <br>
+http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1965/108-9-5-65/108-5-6504.jpg <br>
+http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1986/169-24-7-86/169-7-86.jpg <br>
+http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-1.jpg <br>
+http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-2.jpg <br>
+http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-3.jpg <br>
+http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-4.jpg <br>
+
+**Numerical statistics**
+**Duplicates**

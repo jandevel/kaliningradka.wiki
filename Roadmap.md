@@ -10,13 +10,20 @@
 - Database defined and deployed
 
 ### OCR Model
+- Explore using OCR on unstructured documents (receipts, forms, etc)
 - Recognized newspaper articles (OCR) - first iteration
-  - Tesseract
-  - Yandex Vision (Trial)
   - [EasyOCR](https://github.com/JaidedAI/EasyOCR)
   - [mmOCR](https://github.com/open-mmlab/mmocr)
-  - PaddleOCR
+  - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
+  - Tesseract
+  - Yandex Vision (Trial)
+  - ABBYY Cloud OCR SDK
   - OmniPage
+  - Amazon Textract
+
+### Documentation
+- The license defined
+- README.md (project description)
 
 ## MVP
 - Unit tests
