@@ -80,6 +80,16 @@ http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)
 http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-4.jpg <br>
 
 ### Images
+`download_images_log.csv.gz` - the log file for downloaded images
+`download_images_response_error_log.csv.gz` - the log file containing records for those images that could not be downloaded in the previous one (status=2)
+`image_links.txt` - log for getting links to images
+
+For analysis:
+- remove records from `download_images_log.csv.gz` where status = 2
+- concat records from `download_images_log.csv.gz` and `download_images_response_error_log.csv.gz`
+- remove duplicates
+- join `image_links.txt` by the `link` column
+
 **Numerical statistics**
 - 49714 links were parsed
 - 1 link is corrupted (binary data)
