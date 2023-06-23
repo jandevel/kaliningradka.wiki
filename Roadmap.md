@@ -15,7 +15,7 @@
   - [EasyOCR](https://github.com/JaidedAI/EasyOCR)
   - [mmOCR](https://github.com/open-mmlab/mmocr)
   - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
-  - Tesseract
+  - Tesseract (Tesserocr)
   - Yandex Vision (Trial)
   - ABBYY Cloud OCR SDK
   - OmniPage

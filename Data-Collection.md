@@ -13,8 +13,8 @@ Output text file (log) `image_links.txt` is in CSV format and has the following 
 - HTML page number (1-12610)
 - Status
   - 1 - Success
-  - 2 - No image links on the page
-  - 3 - Page failed to load (timeout)
+  - 2 - No image links on the page (page does not exist)
+  - 3 - Page failed to load (timeout or missed issues)
 - Page URL
 - Image link ("failed" if status 2 or 3)
 
@@ -44,15 +44,44 @@ Output text file (log) `download_log.csv` is in CSV format and has the following
 - Image file extension
 
 ## EDA
-### Getting links and images
-**Missed newspaper issues**<br>
-The following newspaper issues are missed (No image links on the page):<br>
-[Калининградская правда, 1953-06-25](https://kaliningradka.kantiana.ru/archive/newspapers/941/)<br>
-[Калининградская правда, 1953-06-25](https://kaliningradka.kantiana.ru/archive/newspapers/11726/)<br>
-[Калининградская правда, 1958-10-17](https://kaliningradka.kantiana.ru/archive/newspapers/2151/)<br>
-[Калининградская правда, 1958-05-26](https://kaliningradka.kantiana.ru/archive/newspapers/2286/)<br>
-[Калининградская правда, 1986-09-01](https://kaliningradka.kantiana.ru/archive/newspapers/10076/)<br>
+### Getting links to images
+**Corrupted image**
+https://kaliningradka.kantiana.ru/archive/newspapers/505/ contains corrupted image link (data:image/png;base64,iVB...). 
+Remove it from log.
 
+**Missed newspaper issues  (status=3)**<br>
+The following newspaper issues are missed (No image links on the page):<br>
+https://kaliningradka.kantiana.ru/archive/newspapers/941/ - Калининградская правда, 1953-06-25 <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/11726/ - Калининградская правда, 1953-06-25 <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/2151/ - Калининградская правда, 1958-10-17 <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/2286/ - Калининградская правда, 1958-05-26 <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/10076/ - Калининградская правда, 1986-09-01 <br>
+
+**HTML page does not exist (status=2)**<br>
+There are 21 such HTML pages:<br>
+https://kaliningradka.kantiana.ru/archive/newspapers/1/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/2/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/3/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/1276/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/1277/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/2854/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/4479/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/4494/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/5020/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/5180/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/6108/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12600/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12601/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12602/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12603/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12604/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12605/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12606/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12607/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12608/ <br>
+https://kaliningradka.kantiana.ru/archive/newspapers/12609/ <br>
+
+### Loading images
 **Detected issues in links**
 - The filename extension can be in lowercase or uppercase (jpg, JPG)
 - Images have different extensions (jpg, png)
@@ -79,28 +108,59 @@ http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)
 http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-3.jpg <br>
 http://kaliningradka.kantiana.ru/media/preview/%D0%9A%D0%9F/1972/289-12-12-72(2)/289-12-72-4.jpg <br>
 
-### Images
-`download_images_log.csv.gz` - the log file for downloaded images
-`download_images_response_error_log.csv.gz` - the log file containing records for those images that could not be downloaded in the previous one (status=2)
+## Analysis
+File descriptions: <br>
+`download_images_log.csv.gz` - the log file for downloaded images <br> 
+`download_images_response_error_log.csv.gz` - the log file containing records for those images that could not be downloaded in the previous one (status=2)<br>
 `image_links.txt` - log for getting links to images
 
-For analysis:
-- remove records from `download_images_log.csv.gz` where status = 2
-- concat records from `download_images_log.csv.gz` and `download_images_response_error_log.csv.gz`
-- remove duplicates
-- join `image_links.txt` by the `link` column
+[Notebook - EDA]()
 
-**Numerical statistics**
+### Data preparation
 - 49714 links were parsed
 - 1 link is corrupted (binary data)
 - 7 links were downloaded manually
 
-**Duplicates**
-- 1378 parsed links are duplicated. It means that different HTML pages refer to the same links.
-- Maximum number of duplicates for a page is 3
-- After removing duplicates, 48314 image files remain
+Total records (image links): 49714 <br>
 
-! Provide example
+- remove records from `download_images_log.csv.gz` where status = 2
+- concat records from `download_images_log.csv.gz` and `download_images_response_error_log.csv.gz`
+- remove corrupted link (index = 1877)
+- remove duplicates using `image_link` column
+- [optional] join `image_links.txt` by the `link` column
 
-**Insights**
-- There are 12171 newspaper issues (unique dates)
+Total records (image links): 49713 <br>
+Number of unique image links: 48331
+
+### Data Quality Check
+Check the notebook for details
+- Fix manually downloaded images (3 records)
+- Remove rescanned duplicates from the table
+- Remove filename duplicates from the table and manually download 2 images
+- Fix 80 files having incorrect extensions
+- Fix 4 files having incorrect month
+- Fix 17 file having incorrect file format
+- Remove 4 files from folder (duplicates)
+
+Total records (image links): 48308 <br>
+Number of unique image links: 48308 <br>
+Number of unique images: 48308 <br>
+Number of files in the "raw_data" folder: 48308 <br>
+
+
+## Summary
+- There are 48 308 pages
+- There are 12 215 issues
+- There are 2073 images having PNG format
+- Many images do not match the file names (need to validate at the Object Detection stage)
+- There are a lot of issues missing in some years (e.g. 1953, 1962, 1982). Check the plot for details.
+- At least 631 issues are missed in the data
+- At least 458 missed pages in the issues
+- There are 81 issues having more than 4 pages
+- Some issues are corrupted (e.g. white page - 1955-01-07_004_04.jpg)
+
+![eda_extension_dist.png](images%2Feda_extension_dist.png)
+
+![eda_issues_years_dist.png](images%2Feda_issues_years_dist.png)
+
+![eda_issues_month_dist.png](images%2Feda_issues_month_dist.png)
