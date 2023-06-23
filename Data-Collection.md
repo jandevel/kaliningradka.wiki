@@ -159,6 +159,7 @@ Number of files in the "raw_data" folder: 48308 <br>
 - There are 81 issues having more than 4 pages
 - Some issues are corrupted (e.g. white page - 1955-01-07_004_04.jpg)
 
+[[images/eda/eda_extension_dist.png]]
 ![eda_extension_dist.png](images%2Feda_extension_dist.png)
 
 ![eda_issues_years_dist.png](images%2Feda_issues_years_dist.png)
