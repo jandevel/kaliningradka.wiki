@@ -1,22 +1,30 @@
 # Chronicling Kaliningrad
+ 
+A website with the archive of the "Kaliningradskaya Pravda" newspaper, which will contain a catalog of newspaper issues from the digitized archive and provide the ability to search through it.
 
-A website with an archive of the "Kaliningrad Pravda" newspaper, which will contain recognized articles from the digitized archive.
+**Website functionality:**
 
-**Website features:**
-- Recognized newspaper articles (OCR)
-	- Title
-	- Text
-	- Author
-	- Images (tables as images?)
-	- Details (newspaper number, date, page)
-    - Original (scanned) image
-- Archive navigation (year, number, date)
-- Recommendation of relevant articles to an open article
+- Recognized (OCR) newspaper archive. Catalog of newspaper issues with their metadata.
+  - Article
+    - Title
+    - Text
+    - Author
+    - Images (tables as images?)
+    - Page
+    - Type (author's, obituary, TV program, etc.)
+  - Newspaper issue details
+    - Date
+    - Number in the year
+    - Consecutive number
+    - Price
+    - Day of the week
+- Archive navigation - UI (year, issue, date)
+- Providing relevant articles to the opened article
 - Keyword search (simple search)
 - Semantic search
 - Article categorization - I (automatic assignment of keywords)
-	- Names
-	- Toponyms
-	- Organizations
+  - Names
+  - Toponyms
+  - Organizations
 - Article categorization - II (automatic assignment of topics)
 - Brief summaries of articles
