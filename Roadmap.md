@@ -7,8 +7,8 @@
 
 ## PoC
 ### Definition of done
-- Several newspaper issues from different years have been recognized
-- The splitting of newspaper issues into articles has been tested
+- **Several newspaper issues from different years have been recognized**
+- **The splitting of newspaper issues into articles has been tested**
 
 ### Data
 - Three datasets (train, val, test) have been identified from the data
